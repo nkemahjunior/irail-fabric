@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "65ce41daa80b4d8a8ba7",
   "position": {
-    "x": 262.48901903367494,
-    "y": 608.78477306002924,
-    "z": 1,
-    "height": 458.56515373352852,
-    "width": 1081.5812591508052,
-    "tabOrder": 1
+    "x": 600,
+    "y": 76,
+    "z": 1000,
+    "height": 800,
+    "width": 656,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "tableEx",
@@ -23,11 +23,27 @@
                       "Entity": "dim_train_type"
                     }
                   },
+                  "Property": "train_category"
+                }
+              },
+              "queryRef": "dim_train_type.train_category",
+              "nativeQueryRef": "Code",
+              "displayName": "Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_train_type"
+                    }
+                  },
                   "Property": "description"
                 }
               },
               "queryRef": "dim_train_type.description",
-              "nativeQueryRef": "description"
+              "nativeQueryRef": "Type",
+              "displayName": "Type"
             },
             {
               "field": {
@@ -41,7 +57,8 @@
                 }
               },
               "queryRef": "dim_train_type.is_international",
-              "nativeQueryRef": "is_international"
+              "nativeQueryRef": "International",
+              "displayName": "International"
             },
             {
               "field": {
@@ -79,39 +96,11 @@
                       "Entity": "fact_departure"
                     }
                   },
-                  "Property": "Median delay (min)"
-                }
-              },
-              "queryRef": "fact_departure.Median delay (min)",
-              "nativeQueryRef": "Median delay (min)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_departure"
-                    }
-                  },
                   "Property": "On-time %"
                 }
               },
               "queryRef": "fact_departure.On-time %",
               "nativeQueryRef": "On-time %"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_departure"
-                    }
-                  },
-                  "Property": "Cancelled %"
-                }
-              },
-              "queryRef": "fact_departure.Cancelled %",
-              "nativeQueryRef": "Cancelled %"
             }
           ]
         }
@@ -120,13 +109,13 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "dim_train_type"
+                    "Entity": "fact_departure"
                   }
                 },
-                "Property": "description"
+                "Property": "Avg delay (min)"
               }
             },
             "direction": "Descending"
@@ -134,82 +123,113 @@
         ]
       }
     },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E4E7EB'"
+                    }
+                  }
+                }
+              }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2933'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
       {
-        "name": "846145e2b07048a199cd",
+        "name": "58f60120dd1dad9f0606",
         "field": {
-          "Measure": {
+          "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "fact_departure"
+                "Entity": "dim_train_type"
               }
             },
-            "Property": "Cancelled %"
+            "Property": "description"
           }
         },
-        "type": "Advanced"
+        "type": "Categorical"
       },
       {
-        "name": "0ffbed4682375a7d5bc5",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_departure"
-              }
-            },
-            "Property": "On-time %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "2c6509820cb084e979cd",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_departure"
-              }
-            },
-            "Property": "Median delay (min)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "747b635785863c6837d3",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_departure"
-              }
-            },
-            "Property": "Avg delay (min)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "27b1a8697467e0a5d00a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_departure"
-              }
-            },
-            "Property": "Departures"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "d4ba1a60017825030020",
+        "name": "0174c2d5d1e9b68ab268",
         "field": {
           "Column": {
             "Expression": {
@@ -223,7 +243,49 @@
         "type": "Categorical"
       },
       {
-        "name": "c137d9277129d7d7c5a3",
+        "name": "57603ee2243f441b195c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_departure"
+              }
+            },
+            "Property": "Departures"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b3afdb08a5fe000a02ca",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_departure"
+              }
+            },
+            "Property": "Avg delay (min)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "939e4cef67d90ab60e66",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_departure"
+              }
+            },
+            "Property": "On-time %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ef71fc992557262bad93",
         "field": {
           "Column": {
             "Expression": {
@@ -231,7 +293,7 @@
                 "Entity": "dim_train_type"
               }
             },
-            "Property": "description"
+            "Property": "train_category"
           }
         },
         "type": "Categorical"
