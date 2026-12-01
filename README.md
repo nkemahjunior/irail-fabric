@@ -1,4 +1,3 @@
-# irail-fabric[README.md](https://github.com/user-attachments/files/35691454/README.md)
 # iRail punctuality pipeline on Microsoft Fabric
 
 [![lint](https://github.com/nkemahjunior/irail-fabric/actions/workflows/lint.yml/badge.svg)](https://github.com/nkemahjunior/irail-fabric/actions/workflows/lint.yml)
